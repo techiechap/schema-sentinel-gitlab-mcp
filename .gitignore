@@ -1,0 +1,78 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# Runtime / build outputs
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+.tmp/
+tmp/
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.csr
+*.asc.tmp
+secrets/
+credentials/
+service-account*.json
+google-credentials*.json
+
+# Google Cloud / Firebase / local auth
+.gcloud/
+.firebase/
+application_default_credentials.json
+
+# Terraform / IaC
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Docker / local compose overrides
+docker-compose.override.yml
+ci-image/
+
+# Local/archive scratch
+archive/
+scratch/
+.local/
+.local-research/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test/demo generated artifacts
+demo-output/
+artifacts/
+*.zip
+

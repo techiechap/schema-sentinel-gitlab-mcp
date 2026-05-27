@@ -1,9 +1,9 @@
-# PitCrew AI (Forge + Jira + Rovo)
+# SchemaSentinel (Forge + Jira + Rovo)
 
 Maintainer: Ashish Dhawale <ashish.specialist@gmail.com>
 
 ## What it is
-PitCrew AI adds:
+SchemaSentinel adds:
 - A **Jira Issue Panel** that provides deterministic “risk + next action” analysis.
 - A **Rovo Agent** that can call a Forge **Action** to analyze an issue.
 
@@ -26,7 +26,7 @@ PitCrew AI adds:
    - `make install`
 
 4) View in Jira Issue
-- Open an issue → Apps / Issue panel button → **PitCrew AI**
+- Open an issue → Apps / Issue panel button → **SchemaSentinel**
 
 ## Demo mode
 Use demo issue keys:
@@ -37,11 +37,11 @@ Use demo issue keys:
 Enable sharing in the Developer Console to generate an installation link for judges. :contentReference[oaicite:3]{index=3}
 ## Submission Notes for Judges
 
-This repository contains a demo version of PitCrew AI.
+This repository contains a demo version of SchemaSentinel.
 The included configuration and sample data illustrate how the agent
 detects delivery risks (e.g. SQLProj drift, object collisions, churn)
 and produces actionable guidance inside Jira.
-This demo shows how PitCrew AI analyzes:
+This demo shows how SchemaSentinel analyzes:
 - Jira issue history
 - SQL project structure
 - Common DACPAC and SQL deployment failure patterns

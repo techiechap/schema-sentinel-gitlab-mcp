@@ -1,4 +1,4 @@
-# PitCrew AI – SQL Delivery Risk Signals (Demo Output)
+# SchemaSentinel – SQL Delivery Risk Signals (Demo Output)
 
 ## Signals Detected
 
@@ -19,7 +19,7 @@
 
 ## Recommended Next Actions
 
-PitCrew AI provides prescriptive actions, including:
+SchemaSentinel provides prescriptive actions, including:
 - Add missing SQL files to `.sqlproj`
 - Rebuild SQLProj locally to validate DACPAC
 - Resolve cross-branch object collisions before merge

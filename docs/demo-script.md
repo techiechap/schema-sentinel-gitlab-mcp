@@ -1,4 +1,4 @@
-# PitCrew DB Release Doctor — Demo Script
+# SchemaSentinel — Demo Script
 
 ## Problem
 
@@ -15,11 +15,11 @@ App code may pass review, but SQL Server/DACPAC changes can still break release 
 
 ## Demo Flow
 
-1. Open the PitCrew homepage.
+1. Open the SchemaSentinel homepage.
 2. Show the demo GitLab merge request context.
-3. Click "Run PitCrew Review."
-4. PitCrew reviews the MR-shaped payload.
-5. PitCrew returns:
+3. Click "Run SchemaSentinel Review."
+4. SchemaSentinel reviews the MR-shaped payload.
+5. SchemaSentinel returns:
    - release decision
    - risk score
    - top release risk signals
@@ -42,4 +42,4 @@ GitLab MCP is the action layer for:
 - posting MR comments
 - creating blocker issues
 
-PitCrew keeps humans in control. It does not auto-merge or approve production releases.
+SchemaSentinel keeps humans in control. It does not auto-merge or approve production releases.

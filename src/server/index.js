@@ -22,7 +22,7 @@ app.use(express.json());
 app.get("/healthz", (_req, res) => {
   res.json({
     ok: true,
-    service: "pitcrew-db-release-doctor",
+    service: "schema-sentinel",
     status: "running",
     version: "0.1.0"
   });
@@ -35,7 +35,7 @@ app.get("/", (_req, res) => {
     <section class="hero">
       <div>
         <p class="eyebrow">GitLab Track · DB Release Risk Agent</p>
-        <h1>🏁 PitCrew DB Release Doctor</h1>
+        <h1>🏁 SchemaSentinel</h1>
         <p class="subtitle">
           An AI release engineer that reviews GitLab merge requests for SQLProj, DACPAC,
           database migration, and release-readiness risk before bad changes hit production.
@@ -53,12 +53,12 @@ app.get("/", (_req, res) => {
         <div class="kv"><span>Labels</span><strong>${escapeHtml((mr.labels || []).join(", ") || "none")}</strong></div>
 
         <form method="POST" action="/demo/review">
-          <button type="submit">Run PitCrew Review</button>
+          <button type="submit">Run SchemaSentinel Review</button>
         </form>
       </div>
 
       <div class="card">
-        <h2>What PitCrew Checks</h2>
+        <h2>What SchemaSentinel Checks</h2>
         <ul>
           <li>SQL files added but missing from <code>.sqlproj</code></li>
           <li>DACPAC failure patterns like SQL71501, SQL70001, Msg 213/121</li>
@@ -82,10 +82,10 @@ app.post("/demo/review", (_req, res) => {
 
   res.type("html").send(pageShell(`
     <section class="hero">
-      <p class="eyebrow">PitCrew Review Result</p>
+      <p class="eyebrow">SchemaSentinel Review Result</p>
       <h1>🏁 Release Decision: <span class="${review.decision === "HOLD" ? "bad" : "good"}">${escapeHtml(review.decision)}</span></h1>
       <p class="subtitle">
-        PitCrew reviewed MR !${escapeHtml(String(demoPayload.mergeRequest.iid))}
+        SchemaSentinel reviewed MR !${escapeHtml(String(demoPayload.mergeRequest.iid))}
         and generated a release-readiness decision with evidence.
       </p>
     </section>
@@ -190,7 +190,7 @@ function pageShell(content) {
   return `
     <html>
       <head>
-        <title>PitCrew DB Release Doctor</title>
+        <title>SchemaSentinel</title>
         <style>
           body {
             font-family: Arial, sans-serif;
@@ -326,5 +326,5 @@ function escapeHtml(str) {
 const port = process.env.PORT || 8080;
 
 app.listen(port, () => {
-  console.log(`PitCrew Agent running on http://localhost:${port}`);
+  console.log(`SchemaSentinel Agent running on http://localhost:${port}`);
 });

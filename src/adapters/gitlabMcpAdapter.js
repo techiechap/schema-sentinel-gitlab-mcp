@@ -1,7 +1,7 @@
 /**
  * GitLab MCP Adapter
  *
- * This file defines the integration boundary between PitCrew and GitLab MCP.
+ * This file defines the integration boundary between SchemaSentinel and GitLab MCP.
  * Demo mode currently uses config/demo.gitlab.mr.json.
  *
  * Production mode should replace demo payload loading with MCP tool calls for:

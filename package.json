@@ -1,7 +1,7 @@
 {
-  "name": "pitcrew-agent-gitlab-mcp",
+  "name": "schema-sentinel-gitlab-mcp",
   "version": "0.1.0",
-  "description": "PitCrew Agent: AI release engineer for GitLab merge request readiness using Gemini and GitLab MCP.",
+  "description": "SchemaSentinel Agent: AI release engineer for GitLab merge request readiness using Gemini and GitLab MCP.",
   "type": "module",
   "main": "src/server/index.js",
   "scripts": {

@@ -1,5 +1,5 @@
 {
-  "project": "pitcrew-demo/payments-api",
+  "project": "schema-sentinel-demo/payments-api",
   "mergeRequest": {
     "iid": 3,
     "title": "Add payment risk score migration and deployment update",

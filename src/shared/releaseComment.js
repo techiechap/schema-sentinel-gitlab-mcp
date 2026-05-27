@@ -9,7 +9,7 @@ export function renderReleaseComment({ mr, scored, actionsTaken = [] }) {
 
   const lines = [];
 
-  lines.push(`## 🏁 PitCrew Release Review — MR !${mr.iid}`);
+  lines.push(`## 🏁 SchemaSentinel Release Review — MR !${mr.iid}`);
   lines.push("");
   lines.push(`**Decision:** ${decision}`);
   lines.push(`**Risk Score:** ${scored.riskScore}/100`);
@@ -45,7 +45,7 @@ export function renderReleaseComment({ mr, scored, actionsTaken = [] }) {
 
   lines.push("");
   lines.push("### Human Control");
-  lines.push("PitCrew does not auto-merge or approve production release. Final approval remains with the human reviewer.");
+  lines.push("SchemaSentinel does not auto-merge or approve production release. Final approval remains with the human reviewer.");
 
   if (actionsTaken.length) {
     lines.push("");

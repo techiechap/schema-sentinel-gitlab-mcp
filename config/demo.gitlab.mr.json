@@ -1,14 +1,14 @@
 {
-  "project": "schema-sentinel-demo/payments-api",
-  "mergeRequest": {
-    "iid": 3,
-    "title": "Add payment risk score migration and deployment update",
-    "author": "demo.dev",
-    "sourceBranch": "feature/payment-risk-score",
-    "targetBranch": "dev",
-    "labels": ["backend-change"],
-    "pipeline": {
-      "status": "failed"
+  "project": "schema-sentinel-demo/schema-sentinel-demo-enterprise-db",
+"mergeRequest": {
+  "iid": 3,
+  "title": "Add payment risk score migration to AcmeCore",
+  "author": "demo.dev",
+  "sourceBranch": "feature/payment-risk-score",
+  "targetBranch": "dev",
+  "labels": ["database-change"],
+  "pipeline": {
+    "status": "failed"
     }
   },
   "issueLikeMetrics": {

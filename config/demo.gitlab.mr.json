@@ -1,0 +1,60 @@
+{
+  "project": "pitcrew-demo/payments-api",
+  "mergeRequest": {
+    "iid": 3,
+    "title": "Add payment risk score migration and deployment update",
+    "author": "demo.dev",
+    "sourceBranch": "feature/payment-risk-score",
+    "targetBranch": "dev",
+    "labels": ["backend-change"],
+    "pipeline": {
+      "status": "failed"
+    }
+  },
+  "issueLikeMetrics": {
+    "summary": "Add payment risk score migration and deployment update",
+    "history": {
+      "statusChanges": 4,
+      "assigneeChanges": 2
+    },
+    "metrics": {
+      "ageDays": 11,
+      "sqlFilesAdded": 4,
+      "sqlprojUpdated": false,
+      "branchPolicyBypassed": true,
+      "objectsTouchedOverlap": true,
+      "objectsOverlapCount": 2,
+      "schemaChange": true,
+      "hasDeployNotes": false,
+      "hasRollbackPlan": false,
+      "missingFromSqlprojCount": 85,
+      "sqlErrors": ["SQL71501", "SQL70001"],
+      "notes": "DACPAC deployment terminating because data loss could occur. Msg 213 column name or number of supplied values does not match."
+    }
+  },
+  "rules": {
+    "churn": {
+      "statusChangesThreshold": 3
+    },
+    "aging": {
+      "ageDaysThreshold": 10
+    },
+    "handoff": {
+      "assigneeChangesThreshold": 2
+    },
+    "db": {
+      "sqlFilesAddedThreshold": 1,
+      "objectsOverlapThreshold": 1
+    },
+    "hygiene": {
+      "missingFromSqlprojThreshold": 10,
+      "missingFromSqlprojHigh": 50
+    },
+    "score": {
+      "high": 25,
+      "medium": 15,
+      "low": 5,
+      "max": 100
+    }
+  }
+}

@@ -1,35 +1,45 @@
 {
-  "project": "schema-sentinel-demo/schema-sentinel-demo-enterprise-db",
-"mergeRequest": {
-  "iid": 3,
-  "title": "Add payment risk score migration to AcmeCore",
-  "author": "demo.dev",
-  "sourceBranch": "feature/payment-risk-score",
-  "targetBranch": "dev",
-  "labels": ["database-change"],
-  "pipeline": {
-    "status": "failed"
+  "project": "techiechap/schema-sentinel-enterprise-db",
+  "mergeRequest": {
+    "iid": 3,
+    "title": "Add payment risk score migration to AcmeCore",
+    "author": "demo.dev",
+    "sourceBranch": "feature/payment-risk-score",
+    "targetBranch": "main",
+    "labels": ["database-change"],
+    "pipeline": {
+      "status": "failed"
     }
   },
+  "relatedBranches": [
+    "feature/payment-risk-score",
+    "feature/payment-audit-trigger",
+    "feature/reconcile-payment-refactor"
+  ],
+  "objectCollisionEvidence": [
+    "[dbo].[Payment]",
+    "[dbo].[PaymentRisk]",
+    "[operations].[usp_ReconcilePayments]"
+  ],
   "issueLikeMetrics": {
-    "summary": "Add payment risk score migration and deployment update",
+    "summary": "Add payment risk score migration to AcmeCore",
     "history": {
       "statusChanges": 4,
       "assigneeChanges": 2
     },
     "metrics": {
       "ageDays": 11,
-      "sqlFilesAdded": 4,
+      "sqlFilesAdded": 2,
       "sqlprojUpdated": false,
       "branchPolicyBypassed": true,
       "objectsTouchedOverlap": true,
-      "objectsOverlapCount": 2,
+      "objectsOverlapCount": 3,
       "schemaChange": true,
       "hasDeployNotes": false,
       "hasRollbackPlan": false,
-      "missingFromSqlprojCount": 85,
+      "missingFromSqlprojCount": 2,
       "sqlErrors": ["SQL71501", "SQL70001"],
-      "notes": "DACPAC deployment terminating because data loss could occur. Msg 213 column name or number of supplied values does not match."
+      "notes": "DACPAC deployment terminating because data loss could occur. Msg 213 column name or number of supplied values does not match. Related branches feature/payment-audit-trigger and feature/reconcile-payment-refactor also modify Payment-related database objects."
     }
   },
   "rules": {
@@ -47,8 +57,8 @@
       "objectsOverlapThreshold": 1
     },
     "hygiene": {
-      "missingFromSqlprojThreshold": 10,
-      "missingFromSqlprojHigh": 50
+      "missingFromSqlprojThreshold": 1,
+      "missingFromSqlprojHigh": 2
     },
     "score": {
       "high": 25,

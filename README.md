@@ -4,7 +4,7 @@
 
 SchemaSentinel is an agentic release-risk assistant for GitLab merge requests. It reviews database-related changes before merge and detects risks that often break SQL Server/DACPAC deployments late in the release cycle.
 
-This project is built for the **Building Agents for Real-World Challenges** hackathon, targeting the **GitLab MCP** track.
+This project is built  targeting the **GitLab MCP** track.
 
 ## Problem
 
@@ -64,3 +64,33 @@ Deterministic DB Release Risk Engine
 Release Decision + MR Comment + Blocker Issue
         ↓
 Human Reviewer 
+
+## Demo Target Repository
+
+SchemaSentinel is demonstrated against a synthetic enterprise-style SQL Server database project:
+
+https://github.com/techiechap/schema-sentinel-enterprise-db
+
+The demo repository intentionally includes safe release-risk patterns:
+
+- SQL migration file exists on disk but is missing from `.sqlproj`
+- a trigger branch adds a new SQL file without adding it to `.sqlproj`
+- a parallel refactor branch modifies Payment-related stored procedure logic
+- simulated SQL71501 / DACPAC failure evidence
+- missing deployment and rollback evidence
+- failed pipeline signal
+
+Demo branches:
+
+- `feature/payment-risk-score`
+- `feature/payment-audit-trigger`
+- `feature/reconcile-payment-refactor`
+
+No real client names, schemas, data, code, wiki notes, or confidential content are included.
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install

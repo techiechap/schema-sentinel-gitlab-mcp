@@ -28,6 +28,15 @@ app.get("/healthz", (_req, res) => {
   });
 });
 
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    service: "schema-sentinel",
+    status: "running",
+    version: "0.1.0"
+  });
+});
+
 app.get("/", (_req, res) => {
   const mr = demoPayload.mergeRequest;
 

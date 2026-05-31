@@ -94,3 +94,43 @@ Install dependencies:
 
 ```bash
 npm install
+
+## Live Demo
+
+Hosted Cloud Run app:
+
+https://schema-sentinel-895558058426.us-central1.run.app
+
+Useful endpoints:
+
+- `GET /`
+- `GET /api/health`
+- `POST /api/review`
+- `POST /demo/review`
+
+## GitLab Demo Repositories
+
+SchemaSentinel app repository:
+
+https://gitlab.com/techiechap/schema-sentinel-gitlab-mcp
+
+Synthetic enterprise database target repository:
+
+https://gitlab.com/techiechap/schema-sentinel-enterprise-db
+
+## GitLab Demo Merge Requests
+
+Primary demo MR:
+
+- `feature/payment-risk-score → main`
+- Purpose: demonstrates `.sqlproj` drift, missing migration include, SQL71501/DACPAC-style release risk, and incomplete rollback evidence.
+
+Supporting open MRs:
+
+- `feature/payment-audit-trigger → main`
+- Purpose: demonstrates another SQL file added without `.sqlproj` inclusion.
+
+- `feature/reconcile-payment-refactor → main`
+- Purpose: demonstrates parallel Payment-related database changes and object-collision risk.
+
+These merge requests are intentionally left open for demo purposes.

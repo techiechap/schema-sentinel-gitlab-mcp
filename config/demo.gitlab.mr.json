@@ -1,12 +1,14 @@
 {
   "project": "techiechap/schema-sentinel-enterprise-db",
   "mergeRequest": {
-    "iid": 3,
+    "iid": 1,
     "title": "Add payment risk score migration to AcmeCore",
     "author": "demo.dev",
     "sourceBranch": "feature/payment-risk-score",
     "targetBranch": "main",
-    "labels": ["database-change"],
+    "labels": [
+      "database-change"
+    ],
     "pipeline": {
       "status": "failed"
     }
@@ -24,21 +26,24 @@
   "issueLikeMetrics": {
     "summary": "Add payment risk score migration to AcmeCore",
     "history": {
-      "statusChanges": 4,
-      "assigneeChanges": 2
+      "statusChanges": 0,
+      "assigneeChanges": 0
     },
     "metrics": {
-      "ageDays": 11,
+      "ageDays": 0,
       "sqlFilesAdded": 2,
       "sqlprojUpdated": false,
-      "branchPolicyBypassed": true,
+      "branchPolicyBypassed": false,
       "objectsTouchedOverlap": true,
       "objectsOverlapCount": 3,
       "schemaChange": true,
       "hasDeployNotes": false,
       "hasRollbackPlan": false,
       "missingFromSqlprojCount": 2,
-      "sqlErrors": ["SQL71501", "SQL70001"],
+      "sqlErrors": [
+        "SQL71501",
+        "SQL70001"
+      ],
       "notes": "DACPAC deployment terminating because data loss could occur. Msg 213 column name or number of supplied values does not match. Related branches feature/payment-audit-trigger and feature/reconcile-payment-refactor also modify Payment-related database objects."
     }
   },

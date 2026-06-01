@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-
+import { postGitLabMergeRequestComment, createGitLabBlockerIssue } from "../adapters/gitlabApiAdapter.js";
 import { scoreIssueFromData } from "../shared/scoring.js";
 import { renderReleaseComment } from "../shared/releaseComment.js";
 
@@ -147,19 +147,71 @@ app.post("/demo/review", (_req, res) => {
   `));
 });
 
-app.post("/api/review", (req, res) => {
+app.post("/api/review", async (req, res) => {
   const payload = req.body?.project ? req.body : demoPayload;
   const takeAction = req.body?.takeAction === true;
 
   const actionsTaken = takeAction
     ? [
-        "Posted GitLab MR comment",
-        "Created blocker issue",
+        "Prepared GitLab MR comment",
+        "Identified release blockers",
         "Tagged release owner for human approval"
       ]
     : [];
 
   const review = buildReview(payload, { actionsTaken });
+
+  let externalAction = null;
+
+  if (takeAction && req.body?.actionProvider === "gitlab") {
+    const projectId = req.body?.projectId || process.env.GITLAB_PROJECT_ID || payload.project;
+    const mrIid = req.body?.mrIid || process.env.GITLAB_MR_IID || payload.mergeRequest.iid;
+
+    try {
+      const commentResult = await postGitLabMergeRequestComment({
+        projectId,
+        mrIid,
+        body: review.comment
+      });
+
+      const issueResult = await createGitLabBlockerIssue({
+        projectId,
+        title: `[SchemaSentinel] Release blocker for MR !${mrIid}: ${review.decision}`,
+        description: review.comment
+      });
+
+      externalAction = {
+        provider: "gitlab",
+        projectId,
+        mrIid,
+        commentResult,
+        issueResult
+      };
+
+      if (commentResult.ok) {
+        actionsTaken.push(`Posted GitLab MR comment to !${mrIid}`);
+      } else {
+        actionsTaken.push(`GitLab MR comment failed: ${commentResult.status || "unknown"}`);
+      }
+
+      if (issueResult.ok) {
+        actionsTaken.push(`Created GitLab blocker issue: ${issueResult.issueUrl}`);
+      } else {
+        actionsTaken.push(`GitLab issue creation failed: ${issueResult.status || "unknown"}`);
+      }
+    } catch (err) {
+      externalAction = {
+        provider: "gitlab",
+        ok: false,
+        error: err.message
+      };
+
+      actionsTaken.push(`GitLab action failed: ${err.message}`);
+    }
+  } else if (takeAction) {
+    actionsTaken.push("Simulated GitLab MR comment");
+    actionsTaken.push("Simulated blocker issue creation");
+  }
 
   res.json({
     project: payload.project,
@@ -169,6 +221,7 @@ app.post("/api/review", (req, res) => {
     signals: review.signals,
     nextActions: review.nextActions,
     actionsTaken,
+    externalAction,
     comment: review.comment
   });
 });
